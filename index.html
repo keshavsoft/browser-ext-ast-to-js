@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>browser-ext-ast-to-js | KeshavSoft</title>
+  <style>
+    body {
+      font: 16px/1.65 system-ui, -apple-system, sans-serif;
+      margin: 0;
+      color: #172334;
+    }
+
+    header,
+    main,
+    footer {
+      max-width: 1060px;
+      margin: auto;
+      padding: 22px;
+    }
+
+    header,
+    footer {
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    footer {
+      border: 0;
+      border-top: 1px solid #e2e8f0;
+      color: #607084;
+    }
+
+    a {
+      color: #1769d2;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      padding-top: 55px;
+      padding-bottom: 65px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.1;
+    }
+
+    .card {
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 24px;
+      background: #f5f8fc;
+      margin-top: 24px;
+    }
+
+    .button {
+      display: inline-block;
+      background: #1769d2;
+      color: white;
+      padding: 11px 16px;
+      border-radius: 9px;
+      margin: 8px 8px 0 0;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <b>browser-ext-ast-to-js</b> ·
+    <a href="https://github.com/keshavsoft/browser-ext-ast-to-js" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+    <a href="https://github.com/keshavsoft/estree-printer" target="_blank" rel="noopener noreferrer">estree-printer</a>
+  </header>
+
+  <main>
+    <small>KESHAVSOFT · MANIFEST V3 · ESTREE · MONACO</small>
+    <h1>AST JSON → JS Browser Extension</h1>
+    <p>A lightweight Manifest V3 extension for Chrome &amp; Firefox that reads <strong>ESTree AST JSON</strong> from any
+      <strong>Monaco Editor</strong> on the active tab and converts it to JavaScript using <code>estree-printer</code>.
+    </p>
+
+    <a class="button" href="https://github.com/keshavsoft/browser-ext-ast-to-js" target="_blank"
+      rel="noopener noreferrer">View on GitHub</a>
+
+    <section class="card">
+      <h2>How It Works</h2>
+      <ol>
+        <li>Click <strong>Read Monaco</strong> in the extension popup to detect all Monaco models on the active page.</li>
+        <li>Pick any editor from the <strong>Monaco Editor</strong> dropdown.</li>
+        <li>Valid ESTree <code>Program</code> AST JSON is converted to JavaScript via the bundled <code>estree-printer</code>.</li>
+        <li>Click <strong>Copy JS</strong> to copy the generated code.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>Part of the KeshavSoft JSON API Builder ecosystem.</footer>
+</body>
+
+</html>
