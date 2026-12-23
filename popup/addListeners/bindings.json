@@ -33,5 +33,10 @@
     "event": "click",
     "selector": ".tab-btn",
     "action": "switchTabAction"
+  },
+  {
+    "event": "click",
+    "selector": "#openStudioBtnId",
+    "action": "openStudioAction"
   }
 ]

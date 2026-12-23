@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AST Studio | browser-ext-ast-to-js</title>
+  <link href="./styles/index.css" rel="stylesheet">
+</head>
+
+<body>
+  <main class="workspace">
+    <section class="editor-grid" aria-label="AST Studio">
+      <section class="editor-card" aria-label="Source JSON">
+        <div class="editor-controls">
+          <label for="jsonPathInputId">Path</label>
+          <div class="jsonpath-combobox">
+            <input id="jsonPathInputId" type="text" value="$" placeholder="$.templates.app.sendInput" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="jsonPathSuggestionsId">
+            <ul id="jsonPathSuggestionsId" class="jsonpath-suggestions" role="listbox" hidden></ul>
+          </div>
+          <button id="showPathBtnId" class="btn primary" type="button">Show</button>
+          <button id="buildJsBtnId" class="btn" type="button">Build JS</button>
+        </div>
+        <textarea id="sourceJsonId" class="editor-area" spellcheck="false" placeholder="Source AST / JSON from active tab..."></textarea>
+        <footer class="editor-footer">Source JSON (from active tab via <code>chrome.storage.local</code>)</footer>
+      </section>
+
+      <section class="editor-card" aria-label="Query Result">
+        <div class="editor-controls">
+          <span id="selectedPathId" class="result-path">$</span>
+          <span id="matchBadgeId" class="badge">Ready</span>
+          <button id="copyJsonBtnId" class="btn success" type="button">Copy JSON</button>
+        </div>
+        <textarea id="queryResultId" class="editor-area" spellcheck="false" placeholder="Filtered JSON appears here..."></textarea>
+        <footer class="editor-footer">Filtered JSON / ESTree <code>Program</code></footer>
+      </section>
+
+      <section class="editor-card" aria-label="JavaScript Output">
+        <div class="editor-controls">
+          <span class="result-path">JavaScript</span>
+          <button id="jsToAstBtnId" class="btn" type="button">JS → AST</button>
+          <button id="copyJsBtnId" class="btn success" type="button">Copy JS</button>
+        </div>
+        <textarea id="jsOutputId" class="editor-area" spellcheck="false" placeholder="Generated or pasted JavaScript..."></textarea>
+        <footer class="editor-footer">Generated JS (<code>estree-printer</code>) / Parse (<code>acorn</code>)</footer>
+      </section>
+    </section>
+  </main>
+
+  <footer class="workspace-footer">
+    <span>Single Source of Truth: active tab content captured in popup</span>
+    <span id="statusId" class="badge">Ready</span>
+  </footer>
+
+  <script type="module" src="./js/index.js"></script>
+</body>
+
+</html>

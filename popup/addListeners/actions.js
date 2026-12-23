@@ -5,6 +5,7 @@ import { buildAst } from "./ast/buildAst.js";
 import { copyJs } from "./clipboard/copyJs.js";
 import { copyAst } from "./clipboard/copyAst.js";
 import { switchTab } from "./ui/switchTab.js";
+import { openStudio } from "./ui/openStudio.js";
 
 export const actions = {
   readMonacoAction: () => readMonaco(),
@@ -13,7 +14,8 @@ export const actions = {
   copyJsAction: () => copyJs(),
   copyAstAction: () => copyAst(),
   selectModelAction: (event) => selectModel(Number(event.target.value)),
-  switchTabAction: (event) => switchTab(event.currentTarget.dataset.tab)
+  switchTabAction: (event) => switchTab(event.currentTarget.dataset.tab),
+  openStudioAction: () => openStudio()
 };
 
 export default actions;
