@@ -3,11 +3,11 @@ import actions from "./actions.js";
 
 const startFunc = (container = document.body) => {
   bindings.forEach(({ event, selector, action }) => {
-    const el = container.querySelector(selector);
     const handler = actions[action];
-    if (el && handler) {
+    if (!handler) return;
+    container.querySelectorAll(selector).forEach((el) => {
       el.addEventListener(event, handler);
-    }
+    });
   });
 };
 

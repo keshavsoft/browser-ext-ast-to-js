@@ -4,33 +4,54 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AST JSON to JS</title>
+  <title>AST JSON ↔ JS</title>
   <link rel="stylesheet" href="./popup.css">
 </head>
 
 <body>
   <header class="header">
-    <strong>AST JSON → JS</strong>
+    <strong>AST JSON ↔ JS</strong>
     <span id="statusId" class="status">Ready</span>
   </header>
 
   <main class="main">
-    <div class="actions">
+    <div class="monaco-bar">
       <button id="readMonacoBtnId" type="button" class="btn primary">Read Monaco</button>
-      <button id="buildJsBtnId" type="button" class="btn">Build JS</button>
-      <button id="copyJsBtnId" type="button" class="btn success">Copy JS</button>
+      <select id="modelSelectId" class="select" disabled>
+        <option value="">Click "Read Monaco" to detect editors</option>
+      </select>
     </div>
 
-    <label class="label" for="modelSelectId">Monaco Editor</label>
-    <select id="modelSelectId" class="select" disabled>
-      <option value="">Click "Read Monaco" to detect editors</option>
-    </select>
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn is-active" data-tab="astToJs" role="tab" aria-selected="true">AST → JS</button>
+      <button type="button" class="tab-btn" data-tab="jsToAst" role="tab" aria-selected="false">JS → AST</button>
+    </div>
 
-    <label class="label" for="astInputId">ESTree AST JSON</label>
-    <textarea id="astInputId" spellcheck="false" placeholder="Paste ESTree AST JSON or click 'Read Monaco'..."></textarea>
+    <section id="astToJsPanelId" class="tab-panel">
+      <div class="actions">
+        <button id="buildJsBtnId" type="button" class="btn">Build JS</button>
+        <button id="copyJsBtnId" type="button" class="btn success">Copy JS</button>
+      </div>
 
-    <label class="label" for="jsOutputId">Generated JavaScript</label>
-    <textarea id="jsOutputId" spellcheck="false" readonly placeholder="Generated JS will appear here..."></textarea>
+      <label class="label" for="astInputId">ESTree AST JSON</label>
+      <textarea id="astInputId" spellcheck="false" placeholder="Paste ESTree AST JSON or click 'Read Monaco'..."></textarea>
+
+      <label class="label" for="jsOutputId">Generated JavaScript</label>
+      <textarea id="jsOutputId" spellcheck="false" readonly placeholder="Generated JS will appear here..."></textarea>
+    </section>
+
+    <section id="jsToAstPanelId" class="tab-panel" hidden>
+      <div class="actions">
+        <button id="buildAstBtnId" type="button" class="btn">Build AST</button>
+        <button id="copyAstBtnId" type="button" class="btn success">Copy AST</button>
+      </div>
+
+      <label class="label" for="jsInputId">JavaScript</label>
+      <textarea id="jsInputId" spellcheck="false" placeholder="Paste JavaScript or select a JS Monaco editor..."></textarea>
+
+      <label class="label" for="astOutputId">Acorn AST JSON</label>
+      <textarea id="astOutputId" spellcheck="false" readonly placeholder="Generated Acorn AST JSON will appear here..."></textarea>
+    </section>
   </main>
 
   <script type="module" src="./popup.js"></script>

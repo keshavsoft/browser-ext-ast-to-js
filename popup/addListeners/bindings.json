@@ -15,8 +15,23 @@
     "action": "copyJsAction"
   },
   {
+    "event": "click",
+    "selector": "#buildAstBtnId",
+    "action": "buildAstAction"
+  },
+  {
+    "event": "click",
+    "selector": "#copyAstBtnId",
+    "action": "copyAstAction"
+  },
+  {
     "event": "change",
     "selector": "#modelSelectId",
     "action": "selectModelAction"
+  },
+  {
+    "event": "click",
+    "selector": ".tab-btn",
+    "action": "switchTabAction"
   }
 ]
