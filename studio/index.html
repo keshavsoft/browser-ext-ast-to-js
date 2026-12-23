@@ -10,7 +10,7 @@
 
 <body>
   <main class="workspace">
-    <section class="editor-grid" aria-label="AST Studio">
+    <section id="editorGridId" class="editor-grid" aria-label="AST Studio">
       <section class="editor-card" aria-label="Source JSON">
         <div class="editor-controls">
           <div class="jsonpath-combobox">
@@ -23,6 +23,8 @@
         <footer class="editor-footer">Source JSON (from active tab via <code>chrome.storage.local</code>)</footer>
       </section>
 
+      <div id="splitLeftId" class="pane-splitter" role="separator" aria-orientation="vertical" aria-label="Resize Source and Filtered JSON panes" title="Drag to resize · Double-click to toggle middle pane"></div>
+
       <section class="editor-card" aria-label="Query Result">
         <div class="editor-controls">
           <span id="selectedPathId" class="result-path">$</span>
@@ -33,6 +35,8 @@
         <div id="queryResultEditorId" class="editor-area" aria-label="Filtered JSON"></div>
         <footer class="editor-footer">Filtered JSON / ESTree <code>Program</code></footer>
       </section>
+
+      <div id="splitRightId" class="pane-splitter" role="separator" aria-orientation="vertical" aria-label="Resize Filtered JSON and JavaScript panes" title="Drag to resize · Double-click to toggle middle pane"></div>
 
       <section class="editor-card" aria-label="JavaScript Output">
         <div class="editor-controls">

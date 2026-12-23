@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>browser-ext-ast-to-js</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        :root {
+            --ink: #182230;
+            --muted: #617083;
+            --line: #e4eaf0;
+            --blue: #1769d2;
+            --wash: #f4f8fc;
+        }
+
+        * { box-sizing: border-box; }
+        body { margin: 0; color: var(--ink); font: 16px/1.7 system-ui, -apple-system, Segoe UI, sans-serif; background: #fff; }
+        header { padding: 18px max(24px, calc((100% - 1120px)/2)); border-bottom: 1px solid var(--line); display: flex; gap: 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+        .brand { font-weight: 750; font-size: 19px; color: var(--blue); text-decoration: none; }
+        nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: 15px; }
+        a { color: var(--blue); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        main { max-width: 1040px; margin: 0 auto; padding: 52px 24px 72px; }
+        h1 { font-size: clamp(28px, 5vw, 42px); line-height: 1.12; letter-spacing: -.03em; margin: 0 0 12px; }
+        h2.section { font-size: 22px; margin: 40px 0 12px; }
+        p { color: var(--muted); margin: 0 0 20px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 24px; }
+        .card { display: block; border: 1px solid var(--line); border-radius: 12px; padding: 20px; background: #fff; color: var(--ink); }
+        a.card:hover { border-color: var(--blue); background: var(--wash); text-decoration: none; }
+        .card h2 { margin: 0 0 6px; font-size: 19px; color: var(--blue); }
+        .card p { margin: 0; font-size: 14px; color: var(--muted); }
+        ul.story { margin: 0; padding-left: 20px; color: var(--muted); }
+        ul.story li { margin-bottom: 8px; }
+        code { background: var(--wash); padding: 2px 6px; border-radius: 6px; font-size: 0.9em; color: var(--ink); }
+        footer { max-width: 1040px; margin: 0 auto; padding: 20px 24px 48px; border-top: 1px solid var(--line); display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a class="brand" href="./index.html">browser-ext-ast-to-js</a>
+        <nav>
+            <a href="https://github.com/keshavsoft/browser-ext-ast-to-js" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://github.com/keshavsoft/json-api-builder-input-templates" target="_blank" rel="noopener noreferrer">Templates</a>
+            <a href="https://github.com/keshavsoft/json-api-builder-input-snippets" target="_blank" rel="noopener noreferrer">Snippets</a>
+            <a href="https://github.com/keshavsoft/estree-printer" target="_blank" rel="noopener noreferrer">estree-printer</a>
+        </nav>
+    </header>
+    <main>
+        <h1>AST JSON to JS — Browser Extension</h1>
+        <p>A lightweight Manifest V3 extension (Chrome, Edge &amp; Firefox) that captures ESTree AST JSON from any Monaco Editor on the active tab, filters it with JSONPath, and converts both full <strong>templates</strong> and bare <strong>snippets</strong> to JavaScript — 100% locally with <strong>CodeMirror 6</strong>.</p>
+
+        <h2 class="section">The Story</h2>
+        <ul class="story">
+            <li><strong>Templates</strong> are complete ESTree <code>Program</code> ASTs (<code>{ "type": "Program", "body": [...] }</code>).</li>
+            <li><strong>Snippets</strong> are bare ESTree statement nodes (single node like <code>ImportDeclaration</code>, or an array of nodes) meant to be spliced into a template's <code>body</code>.</li>
+            <li>Instead of wrapping snippets inside their repos, <code>studio/js/ast/normalizeAst.js</code> normalizes them right before printing with <code>estree-printer</code>.</li>
+        </ul>
+
+        <div class="grid">
+            <div class="card">
+                <h2>CodeMirror 6 Studio</h2>
+                <p>3 resizable vertical panes with line numbers, folding arrows, highlighting, search (<code>Ctrl+F</code>), and double-click collapse for the middle pane.</p>
+            </div>
+            <div class="card">
+                <h2>100% Local (MV3-safe)</h2>
+                <p><code>codemirror.js</code>, <code>estree-printer.js</code>, and <code>acorn.js</code> are bundled locally — no CDN, no Web Workers, zero network requests.</p>
+            </div>
+            <a class="card" href="https://github.com/keshavsoft/json-api-builder-input-templates" target="_blank" rel="noopener noreferrer">
+                <h2>Templates Repo</h2>
+                <p>Versioned full ESTree <code>Program</code> ASTs for KeshavSoft JSON API Builder.</p>
+            </a>
+            <a class="card" href="https://github.com/keshavsoft/json-api-builder-input-snippets" target="_blank" rel="noopener noreferrer">
+                <h2>Snippets Repo</h2>
+                <p>Pure spliceable ESTree statement nodes ready to drop into template <code>body</code> arrays.</p>
+            </a>
+        </div>
+    </main>
+    <footer>
+        <a href="https://github.com/keshavsoft/browser-ext-ast-to-js" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+        <a href="https://github.com/keshavsoft/browser-ext-ast-to-js/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        <a href="https://github.com/keshavsoft/json-api-builder-input-templates" target="_blank" rel="noopener noreferrer">Templates repo</a>
+        <a href="https://github.com/keshavsoft/json-api-builder-input-snippets" target="_blank" rel="noopener noreferrer">Snippets repo</a>
+        <a href="https://github.com/keshavsoft/estree-printer" target="_blank" rel="noopener noreferrer">estree-printer</a>
+    </footer>
+</body>
+
+</html>

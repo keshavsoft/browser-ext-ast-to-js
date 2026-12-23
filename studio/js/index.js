@@ -1,5 +1,6 @@
 import { createStudioEditors } from "./editors/index.js";
 import { addStudioListeners } from "./addListeners/index.js";
+import { initPaneResizers } from "./ui/resizer.js";
 
 const els = {
   jsonPathInputEl: document.getElementById("jsonPathInputId"),
@@ -11,6 +12,7 @@ const els = {
 
 const editors = createStudioEditors();
 const actions = addStudioListeners({ editors, els });
+initPaneResizers();
 
 const init = async () => {
   const data = await chrome.storage.local.get("studioSource");
