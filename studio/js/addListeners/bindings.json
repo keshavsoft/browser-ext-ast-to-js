@@ -1,4 +1,5 @@
 [
+  { "id": "loadUrlBtnId", "event": "click", "action": "loadUrlAction" },
   { "id": "showPathBtnId", "event": "click", "action": "showPathAction" },
   { "id": "buildJsBtnId", "event": "click", "action": "buildJsAction" },
   { "id": "jsToAstBtnId", "event": "click", "action": "jsToAstAction" },

@@ -78,12 +78,40 @@ body {
 
 .editor-controls {
   display: flex;
+  flex-wrap: wrap;
   min-height: 52px;
   align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
+  gap: 6px 8px;
+  padding: 8px 10px;
   border-bottom: 1px solid #edf0f4;
   background: #fbfcfe;
+}
+
+.url-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-bottom: 1px solid #edf0f4;
+  background: #f8fafc;
+}
+
+.url-bar input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid #d7deea;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 12px;
+  background: #ffffff;
+}
+
+.url-bar .btn {
+  height: 30px;
+  padding: 0 10px;
+  font-size: 12px;
 }
 
 .editor-controls label,

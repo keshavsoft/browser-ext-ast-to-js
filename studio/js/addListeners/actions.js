@@ -187,7 +187,29 @@ export const createActions = ({ editors, els }) => {
     setStatus(`Copied ${label}`);
   };
 
+  const loadUrlAction = async () => {
+    const urlInput = document.getElementById("sourceUrlInputId");
+    const url = urlInput?.value.trim();
+    if (!url) {
+      setStatus("Enter a JSON URL first");
+      return;
+    }
+    try {
+      setStatus("Loading URL...");
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      editors.source.setValue(JSON.stringify(json, null, 2));
+      runShowPath();
+      updateSuggestions();
+      setStatus("Loaded JSON from URL");
+    } catch (err) {
+      setStatus(`URL load failed: ${err.message}`);
+    }
+  };
+
   return {
+    loadUrlAction,
     showPathAction: () => {
       runShowPath();
       closeSuggestions();
