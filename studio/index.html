@@ -13,13 +13,11 @@
     <section class="editor-grid" aria-label="AST Studio">
       <section class="editor-card" aria-label="Source JSON">
         <div class="editor-controls">
-          <label for="jsonPathInputId">Path</label>
           <div class="jsonpath-combobox">
-            <input id="jsonPathInputId" type="text" value="$" placeholder="$.templates.app.sendInput" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="jsonPathSuggestionsId">
+            <input id="jsonPathInputId" type="text" value="$" placeholder="$.templates.app.sendInput" aria-label="JSONPath" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="jsonPathSuggestionsId">
             <ul id="jsonPathSuggestionsId" class="jsonpath-suggestions" role="listbox" hidden></ul>
           </div>
           <button id="showPathBtnId" class="btn primary" type="button">Show</button>
-          <button id="buildJsBtnId" class="btn" type="button">Build JS</button>
         </div>
         <textarea id="sourceJsonId" class="editor-area" spellcheck="false" placeholder="Source AST / JSON from active tab..."></textarea>
         <footer class="editor-footer">Source JSON (from active tab via <code>chrome.storage.local</code>)</footer>
@@ -29,6 +27,7 @@
         <div class="editor-controls">
           <span id="selectedPathId" class="result-path">$</span>
           <span id="matchBadgeId" class="badge">Ready</span>
+          <button id="buildJsBtnId" class="btn primary" type="button">Build JS</button>
           <button id="copyJsonBtnId" class="btn success" type="button">Copy JSON</button>
         </div>
         <textarea id="queryResultId" class="editor-area" spellcheck="false" placeholder="Filtered JSON appears here..."></textarea>
