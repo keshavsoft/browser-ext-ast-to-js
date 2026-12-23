@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AST JSON to JS</title>
+  <link rel="stylesheet" href="./popup.css">
+</head>
+
+<body>
+  <header class="header">
+    <strong>AST JSON → JS</strong>
+    <span id="statusId" class="status">Ready</span>
+  </header>
+
+  <main class="main">
+    <div class="actions">
+      <button id="readMonacoBtnId" type="button" class="btn primary">Read Monaco</button>
+      <button id="buildJsBtnId" type="button" class="btn">Build JS</button>
+      <button id="copyJsBtnId" type="button" class="btn success">Copy JS</button>
+    </div>
+
+    <label class="label" for="modelSelectId">Monaco Editor</label>
+    <select id="modelSelectId" class="select" disabled>
+      <option value="">Click "Read Monaco" to detect editors</option>
+    </select>
+
+    <label class="label" for="astInputId">ESTree AST JSON</label>
+    <textarea id="astInputId" spellcheck="false" placeholder="Paste ESTree AST JSON or click 'Read Monaco'..."></textarea>
+
+    <label class="label" for="jsOutputId">Generated JavaScript</label>
+    <textarea id="jsOutputId" spellcheck="false" readonly placeholder="Generated JS will appear here..."></textarea>
+  </main>
+
+  <script type="module" src="./popup.js"></script>
+</body>
+
+</html>

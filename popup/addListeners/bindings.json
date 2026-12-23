@@ -1,0 +1,22 @@
+[
+  {
+    "event": "click",
+    "selector": "#readMonacoBtnId",
+    "action": "readMonacoAction"
+  },
+  {
+    "event": "click",
+    "selector": "#buildJsBtnId",
+    "action": "buildJsAction"
+  },
+  {
+    "event": "click",
+    "selector": "#copyJsBtnId",
+    "action": "copyJsAction"
+  },
+  {
+    "event": "change",
+    "selector": "#modelSelectId",
+    "action": "selectModelAction"
+  }
+]

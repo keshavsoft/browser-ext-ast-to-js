@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "KeshavSoft AST to JS",
+  "version": "1.0.0",
+  "description": "Read ESTree AST JSON from any Monaco Editor on the active tab and convert it to JavaScript.",
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "AST JSON to JS"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ]
+}
