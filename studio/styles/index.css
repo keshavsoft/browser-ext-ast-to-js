@@ -169,15 +169,27 @@ body {
   flex: 1 1 auto;
   min-height: 0;
   width: 100%;
-  border: 0;
-  outline: none;
-  resize: none;
-  padding: 12px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 13px;
-  line-height: 1.5;
-  color: #0f172a;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
   background: #ffffff;
+}
+
+.editor-area .cm-editor {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  font-size: 13px;
+}
+
+.editor-area .cm-editor.cm-focused {
+  outline: none;
+}
+
+.editor-area .cm-scroller {
+  overflow: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  line-height: 1.5;
 }
 
 .editor-footer {

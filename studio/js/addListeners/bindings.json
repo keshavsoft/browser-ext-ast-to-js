@@ -1,0 +1,7 @@
+[
+  { "id": "showPathBtnId", "event": "click", "action": "showPathAction" },
+  { "id": "buildJsBtnId", "event": "click", "action": "buildJsAction" },
+  { "id": "jsToAstBtnId", "event": "click", "action": "jsToAstAction" },
+  { "id": "copyJsonBtnId", "event": "click", "action": "copyJsonAction" },
+  { "id": "copyJsBtnId", "event": "click", "action": "copyJsAction" }
+]

@@ -19,7 +19,7 @@
           </div>
           <button id="showPathBtnId" class="btn primary" type="button">Show</button>
         </div>
-        <textarea id="sourceJsonId" class="editor-area" spellcheck="false" placeholder="Source AST / JSON from active tab..."></textarea>
+        <div id="sourceJsonEditorId" class="editor-area" aria-label="Source AST / JSON from active tab"></div>
         <footer class="editor-footer">Source JSON (from active tab via <code>chrome.storage.local</code>)</footer>
       </section>
 
@@ -30,7 +30,7 @@
           <button id="buildJsBtnId" class="btn primary" type="button">Build JS</button>
           <button id="copyJsonBtnId" class="btn success" type="button">Copy JSON</button>
         </div>
-        <textarea id="queryResultId" class="editor-area" spellcheck="false" placeholder="Filtered JSON appears here..."></textarea>
+        <div id="queryResultEditorId" class="editor-area" aria-label="Filtered JSON"></div>
         <footer class="editor-footer">Filtered JSON / ESTree <code>Program</code></footer>
       </section>
 
@@ -40,7 +40,7 @@
           <button id="jsToAstBtnId" class="btn" type="button">JS → AST</button>
           <button id="copyJsBtnId" class="btn success" type="button">Copy JS</button>
         </div>
-        <textarea id="jsOutputId" class="editor-area" spellcheck="false" placeholder="Generated or pasted JavaScript..."></textarea>
+        <div id="jsOutputEditorId" class="editor-area" aria-label="Generated or pasted JavaScript"></div>
         <footer class="editor-footer">Generated JS (<code>estree-printer</code>) / Parse (<code>acorn</code>)</footer>
       </section>
     </section>
